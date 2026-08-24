@@ -9,9 +9,11 @@ import type { Project, ProjectSource } from "@/content/projects";
 
 const filters: { id: "all" | ProjectSource; label: string }[] = [
   { id: "all", label: "All work" },
-  { id: "cursor", label: "Cursor" },
+  { id: "product", label: "Product" },
+  { id: "industry", label: "Industry" },
+  { id: "research", label: "Research" },
   { id: "github", label: "GitHub" },
-  { id: "collaboration", label: "Collaborations" },
+  { id: "cursor", label: "Cursor" },
 ];
 
 export function ProjectGrid({ projects }: { projects: Project[] }) {
@@ -44,8 +46,7 @@ export function ProjectGrid({ projects }: { projects: Project[] }) {
           <FolderOpen className="size-8 text-muted-foreground" />
           <p className="font-medium">Nothing in this filter yet</p>
           <p className="max-w-md text-sm text-muted-foreground">
-            New Cursor agent projects land here after they are added to{" "}
-            <code className="rounded bg-muted px-1 py-0.5 text-foreground">src/content/projects.ts</code>.
+            Try another filter, or go back to the full list.
           </p>
           <Button type="button" variant="outline" onClick={() => setFilter("all")}>
             Show all work

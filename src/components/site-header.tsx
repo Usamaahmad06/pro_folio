@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 
 const links = [
   { href: "/work", label: "Work" },
-  { href: "/linkedin", label: "LinkedIn playbook" },
+  { href: "/cv", label: "CV" },
 ] as const;
 
 export function SiteHeader() {
@@ -34,10 +34,18 @@ export function SiteHeader() {
             </Link>
           ))}
           <a
-            href={`mailto:${profile.email}`}
+            href={profile.github}
+            target="_blank"
+            rel="noreferrer"
+            className="rounded-md px-2.5 py-1.5 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+          >
+            GitHub
+          </a>
+          <a
+            href={profile.cvHref}
             className="hidden rounded-md px-2.5 py-1.5 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground sm:inline"
           >
-            Email
+            Download CV
           </a>
         </nav>
       </div>

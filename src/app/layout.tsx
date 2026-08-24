@@ -30,11 +30,36 @@ export const metadata: Metadata = {
   },
   description: profile.headline,
   authors: [{ name: profile.name, url: profile.github }],
+  keywords: [
+    "Usama Ahmad",
+    "AI engineer",
+    "machine learning",
+    "QuizPatente Bilingue",
+    "Usamaahmad06",
+    "University of Verona",
+  ],
   openGraph: {
     title: `${profile.name} — ${profile.title}`,
     description: profile.headline,
-    type: "website",
+    type: "profile",
   },
+};
+
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: profile.name,
+  jobTitle: profile.title,
+  email: profile.email,
+  telephone: profile.phone,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Verona",
+    addressCountry: "IT",
+  },
+  url: profile.github,
+  sameAs: [profile.github],
+  alumniOf: ["University of Verona", "COMSATS University of Information Technology"],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -44,6 +69,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`dark ${geistSans.variable} ${geistMono.variable} ${instrument.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
         <a
           href="#content"
           className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-primary focus:px-3 focus:py-2 focus:text-primary-foreground"

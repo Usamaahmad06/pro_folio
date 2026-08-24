@@ -1,37 +1,33 @@
-export const linkedinSteps = [
+export const shareSteps = [
   {
-    title: "Put the live URL on your profile",
-    body: "On LinkedIn, open your profile, click the pencil on the intro card, then Contact info. Add this site as Website (Personal). That field is what people see when they click your name from a search result.",
+    title: "Open this URL",
+    body: "This site is the profile. Anyone who opens the link sees who you are, GitHub, QuizPatente Bilingue, the rest of the CV, and a Word download.",
   },
   {
-    title: "Feature the site, not just the repo",
-    body: "Scroll to Featured. Add a link to the homepage and, if you want, a second link to a live project such as the PDF generator. Featured is the first thing recruiters see after your photo.",
+    title: "Paste it anywhere",
+    body: "LinkedIn Featured, WhatsApp, email signatures, university applications — one URL. No PDF attachment required, though the CV is still downloadable.",
   },
   {
-    title: "Match your headline to this page",
-    body: "Use a headline that the site can back up, for example: Full Stack Developer | React, TypeScript, Node. Avoid a generic Open to work line with no craft behind it.",
-  },
-  {
-    title: "Rewrite About around shipped work",
-    body: "Three short paragraphs: what you build, two or three projects with outcomes, and what you want next. Link this portfolio in the first paragraph so the About section has somewhere to go.",
-  },
-  {
-    title: "Post it once, then keep it current",
-    body: "Share the live URL with a short note: what the site is, one project you are proud of, and that you built it in Cursor. When you finish another Cursor agent project, add it in src/content/projects.ts and post again.",
+    title: "Keep GitHub in the same place",
+    body: "The GitHub account on this page is Usamaahmad06. Repos such as Lung_XAI_Vision, Avalanche, Snake_io, and the NLP work are linked from the project pages.",
   },
 ] as const;
 
-export const howThisWasMade = [
+export const linkedinSteps = [
   {
-    title: "You ask Cursor to build a public profile",
-    body: "A portfolio is a website, not a PDF. You describe who you are, what should be on the page, and that LinkedIn is the audience. Cursor then scaffolds a real app — here, Next.js with TypeScript and Tailwind.",
+    title: "Put this URL in Contact info",
+    body: "LinkedIn profile → pencil on the intro card → Contact info → Website (Personal). That is the field people see from search.",
   },
   {
-    title: "Real projects go in, not placeholders",
-    body: "This site pulled your public GitHub work (PDF Generator, Voice Mapper, Forkero) and this Cursor Cloud Agent session. Each project has a problem, an outcome, and links. No lorem ipsum.",
+    title: "Feature the homepage and QuizPatente",
+    body: "Featured → Add a link to this site, then a second link to punjabpatente.com if you want the product in front.",
   },
   {
-    title: "You deploy, then paste the URL into LinkedIn",
-    body: "Run it locally with npm run dev. For a public link, deploy to Vercel (or any Node host), then add that URL to LinkedIn Contact info and Featured. That is the whole loop.",
+    title: "Match the headline to the CV",
+    body: "AI / Machine Learning Engineer | Computer Vision, RAG, Offline LLMs — the same line this site uses.",
+  },
+  {
+    title: "Point About at this page",
+    body: "Three short paragraphs from the CV profile, then this URL so a recruiter does not have to hunt for GitHub or the driving-school app.",
   },
 ] as const;

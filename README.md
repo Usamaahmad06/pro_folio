@@ -1,28 +1,16 @@
 # Usama Ahmad — Portfolio
 
-Public profile site for [Usama Ahmad](https://github.com/Usama06): a LinkedIn-ready portfolio of work shipped in Cursor and on GitHub.
+Public profile site for [Usama Ahmad](https://github.com/Usamaahmad06): AI / Machine Learning Engineer in Verona. One URL for the CV, GitHub, QuizPatente Bilingue, and the rest of the work.
 
-## How this works
+## How to share it
 
-LinkedIn is a directory. This site is the proof.
+This site *is* the profile. After you deploy it (see below), paste the URL on LinkedIn, in WhatsApp, in an email — anywhere a link works. People who open it see:
 
-1. Recruiters open one URL instead of hunting through repos.
-2. The homepage answers who you are, what you have shipped, and how to reach you.
-3. You deploy the site, then paste the live URL into LinkedIn **Contact info → Website** and **Featured**.
-4. New Cursor projects are added in `src/content/projects.ts`. They show up on Home, Work, and the Cursor filter.
-
-The full playbook lives at `/linkedin`.
-
-## What is on the site
-
-| Project | Source | Links |
-| --- | --- | --- |
-| LinkedIn profile portfolio | Built in this Cursor Cloud Agent session | this repo |
-| Enterprise PDF Generator | GitHub | [live](https://pdf-generator-one-xi.vercel.app) · [code](https://github.com/Usama06/pdf-generator) |
-| Voice Mapper | GitHub | [code](https://github.com/Usama06/voice-mapper) |
-| Forkero | Collaboration | [code](https://github.com/castanedazen/forkero) |
-
-This workspace had no earlier Cursor Cloud Agent runs on the same repository, so the Cursor filter currently lists this site. Public GitHub work is included so the profile is not empty.
+- Name, title, location, phone, email
+- GitHub: [Usamaahmad06](https://github.com/Usamaahmad06)
+- QuizPatente Bilingue and every other CV project
+- Experience, education, skills, certifications, languages, awards
+- A [Word CV download](/Usama_Ahmad_CV.docx)
 
 ## Run locally
 
@@ -33,30 +21,28 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:43217](http://localhost:43217) (or the port printed in the terminal if you omit `--port`).
+Open [http://127.0.0.1:43217](http://127.0.0.1:43217).
 
 ```bash
 npm run build
-npm start
+npm start -- --port 43217
 ```
 
-## Put it on LinkedIn
+## Get a URL you can drop anywhere
 
-1. Deploy (Vercel is the fastest path: import the repo, production URL is your portfolio).
-2. LinkedIn profile → pencil on the intro card → **Contact info** → Website (Personal).
-3. **Featured** → Add a link to the homepage, and optionally the PDF generator live URL.
-4. Align your headline with the site, for example: `Full Stack Developer | React, TypeScript, Node`.
-5. Share the URL once. When you add a project, share it again.
+The local / Cursor preview address only works on this machine. For a public link:
 
-## Add a project
+1. Push the repo to GitHub (or keep this Origin repo).
+2. Import it on [Vercel](https://vercel.com) — no extra config.
+3. Use the `https://….vercel.app` URL as the profile link.
+4. Add that URL to LinkedIn → Contact info → Website, and to Featured.
 
-Edit `src/content/projects.ts`. Copy an existing object and set:
+## Update the CV later
 
-- `source: "cursor"` for Cursor agent work
-- `source: "github"` for your repos
-- `source: "collaboration"` for other teams
-
-Profile copy, email, and skills live in `src/content/profile.ts`. LinkedIn steps live in `src/content/linkedin.ts`.
+- Identity and skills: `src/content/profile.ts`
+- Jobs, school, certificates: `src/content/resume.ts`
+- Projects: `src/content/projects.ts`
+- Replace `public/Usama_Ahmad_CV.docx` with a new Word file of the same name.
 
 ## Stack
 
