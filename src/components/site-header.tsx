@@ -1,0 +1,46 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+
+import { profile } from "@/content/profile";
+import { cn } from "@/lib/utils";
+
+const links = [
+  { href: "/work", label: "Work" },
+  { href: "/linkedin", label: "LinkedIn playbook" },
+] as const;
+
+export function SiteHeader() {
+  const pathname = usePathname();
+
+  return (
+    <header className="sticky top-0 z-40 border-b border-border/70 bg-background/80 backdrop-blur-md">
+      <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
+        <Link href="/" className="font-heading text-lg tracking-tight text-foreground">
+          {profile.name}
+        </Link>
+        <nav aria-label="Primary" className="flex items-center gap-1 text-sm">
+          {links.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className={cn(
+                "rounded-md px-2.5 py-1.5 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground",
+                pathname.startsWith(link.href) && "bg-muted text-foreground"
+              )}
+            >
+              {link.label}
+            </Link>
+          ))}
+          <a
+            href={`mailto:${profile.email}`}
+            className="hidden rounded-md px-2.5 py-1.5 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground sm:inline"
+          >
+            Email
+          </a>
+        </nav>
+      </div>
+    </header>
+  );
+}
