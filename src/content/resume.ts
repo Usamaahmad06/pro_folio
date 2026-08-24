@@ -36,14 +36,13 @@ export const experience: Experience[] = [
   },
   {
     role: "Machine Learning Engineer — Internship",
-    company: "Decima Ratio",
-    location: "Modena, Italy",
+    company: "Gruppo Veronesi",
+    location: "Verona, Italy",
     dates: "06/2025 – 09/2025",
     bullets: [
       "Computer vision and quality control: CNN and YOLO models for automated inspection.",
       "Yield optimization: image-based models to estimate weight and dimensions, reducing waste.",
       "Monitoring and anomalies: supported real-time monitoring and anomaly / OEE detection.",
-      "Live sports video analysis: improved CV models for horse-racing streams (bet numbers, jockeys).",
       "LLM integration: helped enrich computer-vision analysis with contextual insights.",
     ],
     tech: ["CNN", "YOLO", "Computer Vision", "LLMs"],
