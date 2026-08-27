@@ -15,7 +15,7 @@ export function SiteHeader() {
   const pathname = usePathname();
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border/70 bg-background/80 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-white/10 bg-background/45 backdrop-blur-xl">
       <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
         <Link href="/" className="font-heading text-lg tracking-tight text-foreground">
           {profile.name}
@@ -26,8 +26,8 @@ export function SiteHeader() {
               key={link.href}
               href={link.href}
               className={cn(
-                "rounded-md px-2.5 py-1.5 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground",
-                pathname.startsWith(link.href) && "bg-muted text-foreground"
+                "rounded-md px-2.5 py-1.5 text-muted-foreground transition-colors hover:bg-white/8 hover:text-foreground",
+                pathname.startsWith(link.href) && "bg-white/10 text-foreground"
               )}
             >
               {link.label}
@@ -37,13 +37,13 @@ export function SiteHeader() {
             href={profile.github}
             target="_blank"
             rel="noreferrer"
-            className="rounded-md px-2.5 py-1.5 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+            className="rounded-md px-2.5 py-1.5 text-muted-foreground transition-colors hover:bg-white/8 hover:text-foreground"
           >
             GitHub
           </a>
           <a
             href={profile.cvHref}
-            className="hidden rounded-md px-2.5 py-1.5 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground sm:inline"
+            className="hidden rounded-md px-2.5 py-1.5 text-muted-foreground transition-colors hover:bg-white/8 hover:text-foreground sm:inline"
           >
             Download CV
           </a>

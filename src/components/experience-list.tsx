@@ -7,7 +7,7 @@ export function ExperienceList() {
       {experience.map((job) => (
         <li
           key={`${job.role}-${job.company}`}
-          className="rounded-xl border border-border/80 bg-card/40 p-5"
+          className="glass rounded-xl p-5"
         >
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <h3 className="font-medium text-foreground">{job.role}</h3>

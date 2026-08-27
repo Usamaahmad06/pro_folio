@@ -13,7 +13,6 @@ const filters: { id: "all" | ProjectSource; label: string }[] = [
   { id: "industry", label: "Industry" },
   { id: "research", label: "Research" },
   { id: "github", label: "GitHub" },
-  { id: "cursor", label: "Cursor" },
 ];
 
 export function ProjectGrid({ projects }: { projects: Project[] }) {
@@ -42,7 +41,7 @@ export function ProjectGrid({ projects }: { projects: Project[] }) {
       </div>
 
       {visible.length === 0 ? (
-        <div className="flex flex-col items-center gap-3 rounded-xl border border-dashed border-border px-6 py-16 text-center">
+        <div className="glass flex flex-col items-center gap-3 rounded-xl px-6 py-16 text-center">
           <FolderOpen className="size-8 text-muted-foreground" />
           <p className="font-medium">Nothing in this filter yet</p>
           <p className="max-w-md text-sm text-muted-foreground">
@@ -55,7 +54,14 @@ export function ProjectGrid({ projects }: { projects: Project[] }) {
       ) : (
         <div className="grid gap-4 md:grid-cols-2">
           {visible.map((project, index) => (
-            <ProjectCard key={project.slug} project={project} index={index} />
+            <ProjectCard
+              key={project.slug}
+              project={project}
+              index={index}
+              wide={filter === "all" && index === 0}
+              className={filter === "all" && index === 0 ? "md:col-span-2" : undefined}
+              priority={index < 2}
+            />
           ))}
         </div>
       )}

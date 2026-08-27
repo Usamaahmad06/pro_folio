@@ -50,7 +50,7 @@ export default function LinkedInPage() {
 
       <section className="space-y-4">
         <h2 className="font-heading text-3xl tracking-tight">On LinkedIn</h2>
-        <Accordion defaultValue={["0"]}>
+        <Accordion defaultValue={["0"]} className="glass rounded-2xl px-4">
           {linkedinSteps.map((step, index) => (
             <AccordionItem key={step.title} value={String(index)}>
               <AccordionTrigger className="text-base">{step.title}</AccordionTrigger>

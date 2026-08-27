@@ -6,7 +6,7 @@ import { projects } from "@/content/projects";
 
 export const metadata: Metadata = {
   title: "Work",
-  description: `Projects by ${profile.name} — QuizPatente Bilingue, industrial LLMs, GitHub research, and this portfolio.`,
+  description: `Projects by ${profile.name} — QuizPatente Bilingue, industrial LLMs, and GitHub research.`,
 };
 
 export default function WorkPage() {
@@ -17,7 +17,7 @@ export default function WorkPage() {
         <h1 className="font-heading text-5xl tracking-tight">Work</h1>
         <p className="text-lg leading-relaxed text-muted-foreground">
           Everything from the CV and from github.com/{profile.githubHandle}, including QuizPatente
-          Bilingue and the Cursor-built portfolio you are on now.
+          Bilingue on the App Store and Google Play.
         </p>
       </div>
       <ProjectGrid projects={projects} />

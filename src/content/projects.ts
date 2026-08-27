@@ -1,4 +1,4 @@
-export type ProjectSource = "cursor" | "github" | "product" | "research" | "industry";
+export type ProjectSource = "github" | "product" | "research" | "industry";
 
 export type Project = {
   slug: string;
@@ -7,8 +7,12 @@ export type Project = {
   source: ProjectSource;
   sourceLabel: string;
   featured: boolean;
+  image: string;
+  gallery?: string[];
   live?: string;
   repo?: string;
+  appStore?: string;
+  playStore?: string;
   stack: string[];
   summary: string;
   problem: string;
@@ -24,7 +28,15 @@ export const projects: Project[] = [
     source: "product",
     sourceLabel: "Product",
     featured: true,
+    image: "/projects/quiz-patente/screen-1.jpg",
+    gallery: [
+      "/projects/quiz-patente/screen-1.jpg",
+      "/projects/quiz-patente/screen-2.jpg",
+      "/projects/quiz-patente/screen-3.jpg",
+    ],
     live: "https://www.punjabpatente.com",
+    appStore: "https://apps.apple.com/us/app/quiz-patente-bilingue-2026/id6761006710",
+    playStore: "https://play.google.com/store/apps/details?id=com.quizpatentebilingue.iquiz&hl=it",
     stack: ["Flutter", "iOS", "Android", "Full-stack web", "Admin panel"],
     summary:
       "Web and mobile quiz platform for the Italian driving-license exam, built for Punjab Patente Driving School and shipped to the Play Store and App Store.",
@@ -46,6 +58,7 @@ export const projects: Project[] = [
     source: "industry",
     sourceLabel: "Industry",
     featured: true,
+    image: "/projects/local-chatgpt.png",
     stack: ["Ollama", "RAG", "RAGAS", "Neo4j", "Python"],
     summary:
       "Offline conversational AI for industry, running on Ollama models with vector RAG, Graph RAG, and evaluation — already in production use.",
@@ -67,6 +80,7 @@ export const projects: Project[] = [
     source: "research",
     sourceLabel: "Research",
     featured: true,
+    image: "/projects/lung-xai-vision.png",
     repo: "https://github.com/Usamaahmad06/Lung_XAI_Vision",
     stack: ["CNN", "SCATNet", "Explainable AI", "Python"],
     summary:
@@ -82,33 +96,13 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "usama-ahmad-portfolio",
-    title: "This portfolio",
-    year: "2026",
-    source: "cursor",
-    sourceLabel: "Built in Cursor",
-    featured: true,
-    repo: "https://github.com/Usamaahmad06",
-    stack: ["Next.js", "TypeScript", "Tailwind CSS", "shadcn/ui"],
-    summary:
-      "The public URL for this CV: profile, GitHub, QuizPatente Bilingue, experience, and a downloadable resume.",
-    problem:
-      "A Word CV and a GitHub username do not travel well. People need one link they can open from LinkedIn, WhatsApp, or email.",
-    outcome:
-      "A single site that carries the full CV, the GitHub account Usamaahmad06, and every listed project — including this page.",
-    highlights: [
-      "Built in a Cursor Cloud Agent session",
-      "Full CV on the page plus a Word download",
-      "Projects, experience, education, certifications, and contact",
-    ],
-  },
-  {
     slug: "avalanche-continual-learning",
     title: "Avalanche — continual learning",
     year: "2025",
     source: "research",
     sourceLabel: "Research",
     featured: true,
+    image: "/projects/avalanche-continual-learning.png",
     repo: "https://github.com/Usamaahmad06/Avalanche-an-end-to-end-library-for-continual-learning",
     stack: ["PyTorch", "Continual learning", "Python"],
     summary:
@@ -129,6 +123,7 @@ export const projects: Project[] = [
     source: "industry",
     sourceLabel: "Industry",
     featured: false,
+    image: "/projects/poultry-quality-inspection.png",
     stack: ["YOLO", "Computer Vision", "Industrial automation"],
     summary:
       "YOLO-based computer-vision system for real-time poultry quality inspection with pneumatic sorting.",
@@ -148,6 +143,7 @@ export const projects: Project[] = [
     source: "github",
     sourceLabel: "GitHub",
     featured: false,
+    image: "/projects/snake-io.png",
     repo: "https://github.com/Usamaahmad06/Snake_io",
     stack: ["React Native", "TypeScript"],
     summary: "Cross-platform mobile game built with React Native and TypeScript.",
@@ -162,6 +158,7 @@ export const projects: Project[] = [
     source: "research",
     sourceLabel: "Research",
     featured: false,
+    image: "/projects/hierarchical-summarization.png",
     repo: "https://github.com/Usamaahmad06/Hierarchical-System-for-Summarization",
     stack: ["BERT", "Transformers", "NLP", "Python"],
     summary: "BERT and Transformers pipeline for hierarchical summarization of medical text.",
@@ -176,6 +173,7 @@ export const projects: Project[] = [
     source: "research",
     sourceLabel: "Research",
     featured: false,
+    image: "/projects/handwriting-cnn.png",
     repo: "https://github.com/Usamaahmad06/Handwriting_Recognition_using_CNN",
     stack: ["CNN", "MNIST", "Python"],
     summary: "CNN digit classifier trained on MNIST for handwritten-digit recognition.",
@@ -190,6 +188,7 @@ export const projects: Project[] = [
     source: "research",
     sourceLabel: "Research",
     featured: false,
+    image: "/projects/imdb-sentiment.png",
     repo: "https://github.com/Usamaahmad06/IMDB_Pr_ML",
     stack: ["SVM", "Naive Bayes", "TF-IDF", "Python"],
     summary: "Classic NLP sentiment pipeline on IMDB reviews using SVM, Naive Bayes, and TF-IDF.",
@@ -204,6 +203,7 @@ export const projects: Project[] = [
     source: "github",
     sourceLabel: "GitHub",
     featured: false,
+    image: "/projects/xai-labs.png",
     repo: "https://github.com/Usamaahmad06/XAI_Labs",
     stack: ["Explainable AI", "Python"],
     summary: "Lab work and experiments around explainable AI methods.",
@@ -218,6 +218,7 @@ export const projects: Project[] = [
     source: "github",
     sourceLabel: "GitHub",
     featured: false,
+    image: "/projects/nlp-medical-articles.png",
     repo: "https://github.com/Usamaahmad06/NLP_MEDICAL_AND_NON-MEDICAL_ARTICLES",
     stack: ["NLP", "Python"],
     summary: "NLP experiments classifying and analyzing medical versus non-medical articles.",
@@ -233,8 +234,4 @@ export function getProject(slug: string) {
 
 export function getFeaturedProjects() {
   return projects.filter((project) => project.featured);
-}
-
-export function getCursorProjects() {
-  return projects.filter((project) => project.source === "cursor");
 }

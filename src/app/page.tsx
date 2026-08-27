@@ -61,7 +61,7 @@ export default function Home() {
           </div>
           <p className="text-sm text-muted-foreground">{profile.availability}</p>
         </div>
-        <aside className="flex flex-col justify-between gap-6 rounded-2xl border border-border/80 bg-card/50 p-6">
+        <aside className="glass flex flex-col justify-between gap-6 rounded-2xl p-6">
           <div className="flex items-center gap-4">
             <Image
               src={profile.avatar}
@@ -84,10 +84,10 @@ export default function Home() {
         </aside>
       </section>
 
-      <section className="border-y border-border/70 bg-card/30">
-        <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:px-6 md:grid-cols-3">
+      <section className="relative">
+        <div className="mx-auto grid max-w-6xl gap-4 px-4 py-12 sm:px-6 md:grid-cols-3">
           {shareSteps.map((step, index) => (
-            <article key={step.title} className="space-y-2">
+            <article key={step.title} className="glass space-y-2 rounded-2xl p-5">
               <p className="font-mono text-xs tracking-widest text-primary">0{index + 1}</p>
               <h2 className="font-heading text-2xl tracking-tight">{step.title}</h2>
               <p className="text-sm leading-relaxed text-muted-foreground">{step.body}</p>
@@ -101,7 +101,7 @@ export default function Home() {
           <div className="max-w-2xl space-y-2">
             <h2 className="font-heading text-4xl tracking-tight">Selected work</h2>
             <p className="text-muted-foreground">
-              QuizPatente Bilingue, industrial LLM work, research on GitHub, and this site.
+              QuizPatente Bilingue, industrial LLM work, and research on GitHub.
             </p>
           </div>
           <Link href="/work" className={cn(buttonVariants({ variant: "ghost" }))}>
@@ -111,12 +111,19 @@ export default function Home() {
         </div>
         <div className="grid gap-4 md:grid-cols-2">
           {featured.map((project, index) => (
-            <ProjectCard key={project.slug} project={project} index={index} />
+            <ProjectCard
+              key={project.slug}
+              project={project}
+              index={index}
+              wide={index === 0}
+              className={index === 0 ? "md:col-span-2" : undefined}
+              priority={index === 0}
+            />
           ))}
         </div>
       </section>
 
-      <section id="experience" className="border-t border-border/70 bg-card/20">
+      <section id="experience" className="border-t border-white/10">
         <div className="mx-auto max-w-6xl space-y-8 px-4 py-16 sm:px-6">
           <div className="max-w-2xl space-y-2">
             <h2 className="font-heading text-4xl tracking-tight">Experience</h2>
@@ -163,7 +170,7 @@ export default function Home() {
         </div>
         <div className="grid gap-4 sm:grid-cols-2">
           {profile.skills.map((skill) => (
-            <div key={skill.group} className="rounded-xl border border-border/80 bg-card/40 p-5">
+            <div key={skill.group} className="glass rounded-xl p-5">
               <h3 className="mb-3 text-sm tracking-wide text-primary uppercase">{skill.group}</h3>
               <ul className="flex flex-wrap gap-1.5">
                 {skill.items.map((item) => (
@@ -177,13 +184,13 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="credentials" className="border-t border-border/70">
+      <section id="credentials" className="border-t border-white/10">
         <div className="mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-2">
           <div>
             <h2 className="font-heading mb-6 text-3xl tracking-tight">Certifications</h2>
             <ul className="space-y-4">
               {certifications.map((item) => (
-                <li key={item.title} className="border-b border-border/60 pb-4 last:border-0">
+                <li key={item.title} className="border-b border-white/10 pb-4 last:border-0">
                   <p className="font-medium">{item.title}</p>
                   <p className="text-sm text-muted-foreground">
                     {item.issuer}
@@ -210,7 +217,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="contact" className="border-t border-border/70 bg-card/20">
+      <section id="contact" className="border-t border-white/10">
         <div className="mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-2">
           <div className="space-y-3">
             <h2 className="font-heading text-4xl tracking-tight">Contact</h2>
@@ -236,7 +243,9 @@ export default function Home() {
               </li>
             </ul>
           </div>
-          <ContactForm />
+          <div className="glass rounded-2xl p-5 sm:p-6">
+            <ContactForm />
+          </div>
         </div>
       </section>
     </main>
